@@ -58,11 +58,17 @@ struct ContentView: View {
                             RoundedRectangle(cornerRadius: 5)
                                 .stroke(.gray, lineWidth: 2)
                         }
+                        .keyboardType(.asciiCapable)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.characters)
+                        .onChange(of: guessedLetter) {
+                            guessedLetter = guessedLetter.trimmingCharacters(in: .letters)
+                        }
                     
                     
                     Button("Guess a Letter") {
                         //TODO: Add the button action here
-                        playAgainHidden = false
+                        
                     }
                     .buttonStyle(.bordered)
                     .tint(.mint)
@@ -70,7 +76,7 @@ struct ContentView: View {
             } else {
                 Button("Another Word?") {
                     //TODO: Another Word button action goes here
-                    playAgainHidden = true
+                    
                 }
                 .buttonStyle(.bordered)
                 .tint(.mint)
